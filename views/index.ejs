@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Task Manager App</h1>
+
+    <div class="task-form">
+
+        <input type="text" id="taskInput" placeholder="Enter New Task">
+
+        <button onclick="addTask()">Add Task</button>
+
+    </div>
+
+    <ul id="taskList">
+
+        <% tasks.forEach((task, index) => { %>
+
+            <li>
+
+                <span><%= task %></span>
+
+                <div class="btn-group">
+
+                    <button class="edit-btn"
+                        onclick="updateTask(<%= index %>, '<%= task %>')">
+                        Edit
+                    </button>
+
+                    <button class="delete-btn"
+                        onclick="deleteTask(<%= index %>)">
+                        Delete
+                    </button>
+
+                </div>
+
+            </li>
+
+        <% }) %>
+
+    </ul>
+
+</div>
+
+<script src="/script.js"></script>
+
+</body>
+</html>
